@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navidad en Ruta · Viajes de temporada</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@500;600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="decor.css">
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<nav id="nav"></nav>
+<header class="hero"><div class="hero-in">
+  <span class="sello">Temporada navideña 2026</span>
+  <h1>Una Navidad que <i>vale el viaje</i></h1>
+  <p>Mercados con luces, ciudades nevadas y cenas de Nochebuena en los destinos más especiales del mundo.</p>
+  <div class="btns"><a class="btn p" href="#destinos">Explorar destinos</a><a class="btn s" href="buscar.html">Buscar viaje</a></div>
+</div></header>
+<div class="franja"><h3>Faltan para Nochebuena</h3>
+  <div class="cuenta"><div><strong id="d">0</strong><span>días</span></div><div><strong id="h">0</strong><span>horas</span></div><div><strong id="m">0</strong><span>minutos</span></div><div><strong id="s">0</strong><span>segundos</span></div></div></div>
+<section id="destinos"><div class="cab"><h2>Destinos de temporada</h2><p>Seis escapadas con vuelos, alojamiento y cena de Nochebuena.</p></div><div class="grid" id="grid"></div></section>
+<section class="incluye"><div class="cab"><h2>Todo resuelto para ti</h2><p>Cada paquete incluye lo esencial.</p></div>
+<div class="cols"><div><h3>Vuelos</h3><p>Ida y vuelta con equipaje.</p></div><div><h3>Alojamiento</h3><p>Hoteles de 4 estrellas con desayuno.</p></div><div><h3>Nochebuena</h3><p>Cena especial de Navidad.</p></div><div><h3>Asistencia</h3><p>Seguro y soporte en español.</p></div></div></section>
+<section id="reserva"><div class="dos"><div class="txt"><h2>Reserva tu lugar</h2><p>Los cupos de Navidad se agotan rápido. Te respondemos en menos de 24 horas.</p><ul><li>Anticipo del 30%</li><li>Cancelación flexible</li><li>Grupos y familias</li></ul></div>
+<form class="caja" id="form"><div><label for="nombre">Nombre completo</label><input id="nombre" required></div>
+<div><label for="correo">Correo</label><input id="correo" type="email" required></div>
+<div><label for="destino">Destino</label><select id="destino" required></select></div>
+<button class="btn p" type="submit">Solicitar cotización</button><p class="msg" id="ok" role="status"></p></form></div></section>
+<footer><a class="logo" href="index.html">Navidad<b>en</b>Ruta</a><p>Feliz Navidad y próspero 2027 · Publicado con GitHub Pages</p></footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+pintarMenu(false);
+document.getElementById('grid').innerHTML = DESTINOS.map(tarjeta).join('');
+document.getElementById('destino').innerHTML = '<option value="">Selecciona un destino</option>' + DESTINOS.map(d => `<option>${d.nombre}</option>`).join('');
+const fin = new Date(new Date().getFullYear(), 11, 24, 18);
+setInterval(tic = () => { let t = Math.max(0, fin - new Date()); const u = {d:864e5,h:36e5,m:6e4,s:1e3};
+  for (const k in u){ document.getElementById(k).textContent = Math.floor(t/u[k]); t %= u[k]; } }, 1000); tic();
+document.getElementById('form').onsubmit = e => { e.preventDefault();
+  document.getElementById('ok').textContent = 'Gracias, ' + nombre.value.split(' ')[0] + '. Te escribiremos sobre ' + destino.value + '.'; e.target.reset(); };
+</script>
+</body></html>
