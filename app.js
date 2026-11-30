@@ -4,8 +4,9 @@ const sesion = JSON.parse(localStorage.getItem('sesion') || 'null');
 function pintarMenu(solido){
   const n = document.getElementById('nav');
   n.className = solido ? 'solido' : '';
-  n.innerHTML = `<a class="logo" href="index.html">Navidad<b>en</b>Ruta</a>
-  <ul><li><a href="index.html#destinos">Destinos</a></li><li><a href="buscar.html">Buscar</a></li>
+  n.innerHTML = `<ul class="izq"><li><a href="index.html#destinos">Destinos</a></li><li><a href="buscar.html">Buscar</a></li><li><a href="index.html#incluye">Incluye</a></li></ul>
+  <a class="logo" href="index.html">Navidad<b>en</b>Ruta<small>viajes</small></a>
+  <ul class="der"><li><a href="index.html#reserva">Reservar</a></li>
   ${sesion ? `<li>Hola, ${sesion.nombre.split(' ')[0]}</li><li><a href="#" id="salir" class="nav-btn">Salir</a></li>`
            : `<li><a href="login.html" class="nav-btn">Ingresar</a></li>`}</ul>`;
   const s = document.getElementById('salir');
