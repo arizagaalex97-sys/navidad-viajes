@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingresar · Navidad en Ruta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="decor.css">
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<nav id="nav"></nav>
+<header class="cabecera"><h1>Bienvenido</h1><p>Ingresa o crea tu cuenta para guardar tus viajes.</p></header>
+<main class="login-box">
+  <div class="tabs"><button id="tIn" class="on">Ingresar</button><button id="tReg">Crear cuenta</button></div>
+  <form class="caja" id="form">
+    <div id="campoNombre" hidden><label for="nombre">Nombre completo</label><input id="nombre"></div>
+    <div><label for="correo">Correo</label><input id="correo" type="email" required></div>
+    <div><label for="clave">Contraseña</label><input id="clave" type="password" minlength="6" required></div>
+    <button class="btn p" id="enviar" type="submit">Ingresar</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</main>
+<footer><a class="logo" href="index.html">Navidad<b>en</b>Ruta</a><p>Demo educativa: los datos se guardan solo en tu navegador.</p></footer>
+<script src="app.js"></script><script src="login.js"></script>
+</body></html>
