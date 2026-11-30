@@ -1,0 +1,29 @@
+/* Carrusel de portada (estilo tienda gourmet: foto a pantalla completa, texto centrado, botón dorado) */
+.solo-lectura{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.portada{position:relative;height:100vh;min-height:620px;overflow:hidden;background:#000;color:#fff}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 12vw 70px;
+  background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62))}
+.slide>*{position:relative}
+.slide.activa{opacity:1;visibility:visible;animation:zoom 7s ease-out forwards}
+@keyframes zoom{from{background-size:100%}to{background-size:108%}}
+.slide .nuevo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#eadfc6}
+.slide h2{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:.07em;text-transform:uppercase;font-weight:600;margin:12px 0 10px;color:#fff}
+.slide .meta{font-size:.95rem;letter-spacing:.08em;color:#e6dcc7;margin-bottom:30px}
+.btn-oro{display:inline-block;padding:13px 34px;border-radius:30px;background:#c9a56a;color:#1b1307;font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:.25s}
+.btn-oro:hover{background:#e0c488;transform:translateY(-2px)}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.25);color:#fff;font-size:1rem;cursor:pointer;transition:.25s}
+.flecha:hover{background:#c9a56a;border-color:#c9a56a;color:#1b1307}
+.flecha.izq{left:3vw}.flecha.der{right:3vw}
+.puntos{position:absolute;bottom:28px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:11px}
+.puntos button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.4);cursor:pointer}
+.puntos button.on{background:#fff;transform:scale(1.25)}
+/* Presentación bajo la portada (conserva el mensaje original de la portada) */
+.presenta{text-align:center;padding:90px 6vw 40px}
+.presenta h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:600;max-width:900px;margin:0 auto}
+.presenta h2 i{color:var(--oro)}
+.presenta p{max-width:560px;margin:22px auto 32px;color:var(--suave)}
+.presenta .btns{justify-content:center}
+.presenta .btn.s{color:var(--texto);border-color:var(--texto)}
+@media(max-width:600px){.flecha{width:38px;height:38px}.slide{padding:90px 16vw 70px}}
+@media(prefers-reduced-motion:reduce){.slide.activa{animation:none}.slide{transition:none}}
