@@ -1,0 +1,17 @@
+/* Decoración festiva (se sube en un commit aparte) */
+.hero::before,.cabecera::before{content:"";position:absolute;top:0;left:0;right:0;height:46px;z-index:3;
+background:radial-gradient(circle at 14px 24px,#e63946 6px,transparent 7px) 0 0/56px 46px,
+radial-gradient(circle at 42px 30px,#f4c542 6px,transparent 7px) 0 0/56px 46px,
+radial-gradient(circle at 28px 36px,#4cc38a 6px,transparent 7px) 0 0/56px 46px;
+animation:luces 2.4s ease-in-out infinite alternate}
+.cabecera{position:relative}
+@keyframes luces{from{opacity:.55}to{opacity:1}}
+.hero h1,.cabecera h1{text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.card{border-top:4px solid var(--oro);position:relative}
+.card::after{content:"❄";position:absolute;right:14px;top:10px;color:#fff;font-size:1.4rem;opacity:.9;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.cab h2::before{content:"✦ ";color:var(--oro);font-size:.6em;vertical-align:middle}
+.cab h2::after{content:" ✦";color:var(--oro);font-size:.6em;vertical-align:middle}
+.franja{background:repeating-linear-gradient(135deg,var(--pino) 0 22px,#123a2f 22px 44px);border-top:3px solid var(--oro);border-bottom:3px solid var(--oro)}
+.incluye{background:radial-gradient(circle at 20% 0,#1b5a49,transparent 55%),var(--pino)}
+footer{border-top:3px solid var(--oro)}
+@media(prefers-reduced-motion:reduce){.hero::before,.cabecera::before{animation:none}}
