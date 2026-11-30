@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar viajes · Navidad en Ruta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="decor.css">
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<nav id="nav"></nav>
+<header class="cabecera"><h1>Encuentra tu destino</h1><p>Filtra por país, presupuesto y duración.</p></header>
+<section style="padding-top:0">
+  <div class="filtros">
+    <div><label for="q">Buscar</label><input id="q" placeholder="Ciudad o país..."></div>
+    <div><label for="pais">País</label><select id="pais"><option value="">Todos</option></select></div>
+    <div><label for="max">Precio máximo: <span id="maxv"></span></label><input id="max" type="range" min="400" max="2000" step="50" value="2000"></div>
+    <div><label for="orden">Ordenar</label><select id="orden"><option value="">Recomendados</option><option value="p">Precio: menor a mayor</option><option value="d">Duración: más días</option></select></div>
+  </div>
+  <p class="res" id="res"></p>
+  <div class="grid" id="grid"></div>
+</section>
+<footer><a class="logo" href="index.html">Navidad<b>en</b>Ruta</a><p>Feliz Navidad y próspero 2027</p></footer>
+<script src="data.js"></script><script src="app.js"></script><script src="buscar.js"></script>
+</body></html>
